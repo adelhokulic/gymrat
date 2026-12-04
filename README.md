@@ -20,7 +20,7 @@ Built as an assignment in the ITMentorstva frontend program and part of my [port
 - **Inline editing**: clicking **Edit** turns a workout card into a pre-filled form. **Save** updates the workout and **Cancel** discards the changes.
 - **Deleting** a whole workout or a single exercise. The last exercise in a workout can't be removed.
 - **Filter by type**: All, Strength, Cardio, Stretching.
-- **Weekly statistics** for the current week (from Monday): number of workouts, total minutes and heaviest lift.
+- **Weekly statistics** for the current week (Monday to Sunday): number of workouts, total minutes and heaviest lift. Workouts logged for a future week are not counted.
 - **Weekly goal** (4 workouts) with a progress bar.
 - **Personal records**: the heaviest weight ever lifted for each exercise, sorted from heaviest. "Bench press" and "bench press " count as the same exercise.
 - **Workout templates**: save any workout as a named template, fill the new workout form from it in one click, and delete templates you no longer need.
@@ -56,6 +56,17 @@ npm start
 
 The app runs at http://localhost:3000.
 
+### Tests
+
+```bash
+npm test
+```
+
+Unit tests with Jest cover the pure logic:
+
+- `workoutReducer`: adding, updating, deleting a workout and deleting one exercise, including checks that other workouts stay untouched and that the original state is not mutated
+- `getPersonalRecords`: the heaviest weight per exercise, sorting from heaviest, merging names that differ only in case or spaces, and exercises with 0 kg
+
 ### Demo user
 
 | Username | Password |
@@ -88,9 +99,9 @@ The assignment suggests **Recoil** (atoms + an atom effect for `localStorage`). 
 src/
 ├── components/   Login, Navbar, WorkoutForm, WorkoutList, WorkoutCard, WeeklyStats, PersonalRecords
 ├── context/      AuthContext, WorkoutContext, TemplateContext (providers + useAuth / useWorkout / useTemplate hooks)
-├── reducer/      authReducer, workoutReducer, templateReducer
+├── reducer/      authReducer, workoutReducer, templateReducer (+ workoutReducer tests)
 ├── types/        userTypes, workoutTypes, templateTypes (workout types are defined once and the TS type is derived from them)
-├── utils/        storage (localStorage helper), date (start of the current week)
+├── utils/        storage (localStorage helper), date (start and end of the current week), records (personal records)
 ├── data/         users.json (fake user database)
 ├── index.css     design tokens and Bootstrap overrides
 └── App.css       layout and component styles
@@ -98,5 +109,5 @@ src/
 
 ## Notes
 
-- **Login is not secure, by design.** Passwords live in a JSON file and are checked in the browser, as the assignment requires a fake database. A real app would check credentials on a server.
+- **Login is not secure, by design.** Passwords live in a JSON file and are checked in the browser, as the assignment requires a fake database. A real app would check credentials on a server. The password is never stored in the app state or in `localStorage`: after login only a `SessionUser` (`Omit<User, "password">`) is kept.
 - **TypeScript 6, not 7.** TypeScript 7 no longer ships the JavaScript API that `react-scripts` needs, so CRA can't use it. The `overrides` field in `package.json` lets TypeScript 6 install alongside `react-scripts`, which officially asks for TypeScript 4.

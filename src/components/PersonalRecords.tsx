@@ -1,20 +1,9 @@
 import { useWorkout } from "../context/WorkoutContext";
+import { getPersonalRecords } from "../utils/records";
 
 const PersonalRecords = () => {
 	const { workouts } = useWorkout();
-	const allExercises = workouts.flatMap((workout) => workout.exercises);
-	const records = allExercises.reduce<Record<string, number>>(
-		(records, exercise) => {
-			const key = exercise.name.trim().toLowerCase();
-			if (records[key] === undefined || exercise.weight > records[key]) {
-				return { ...records, [key]: exercise.weight };
-			}
-			return records;
-		},
-		{},
-	);
-
-	const sortedRecords = Object.entries(records).sort((a, b) => b[1] - a[1]);
+	const sortedRecords = getPersonalRecords(workouts);
 
 	if (sortedRecords.length === 0) {
 		return (

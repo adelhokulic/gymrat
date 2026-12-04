@@ -26,7 +26,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 		);
 
 		if (foundUser) {
-			dispatch({ type: "LOGIN", payload: foundUser });
+			const { password: userPassword, ...sessionUser } = foundUser;
+
+			dispatch({ type: "LOGIN", payload: sessionUser });
 			return true;
 		}
 		return false;

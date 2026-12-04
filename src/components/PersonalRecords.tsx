@@ -14,9 +14,7 @@ const PersonalRecords = () => {
 		{},
 	);
 
-	const sortedRecords = Object.entries(records).sort(
-		(name, weight) => weight[1] - name[1],
-	);
+	const sortedRecords = Object.entries(records).sort((a, b) => b[1] - a[1]);
 
 	if (sortedRecords.length === 0) {
 		return (

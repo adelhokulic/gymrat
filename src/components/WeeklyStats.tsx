@@ -1,15 +1,16 @@
 import { Col, ProgressBar } from "react-bootstrap";
 import { useWorkout } from "../context/WorkoutContext";
-import { getWeekStart } from "../utils/date";
+import { getWeekEnd, getWeekStart } from "../utils/date";
 
 const weekly_goal = 4;
 
 const WeeklyStats = () => {
 	const { workouts } = useWorkout();
 	const weekStart = getWeekStart();
+	const weekEnd = getWeekEnd();
 
 	const thisWeekWorkouts = workouts.filter(
-		(workout) => workout.date >= weekStart,
+		(workout) => workout.date >= weekStart && workout.date <= weekEnd,
 	);
 	const workoutCount = thisWeekWorkouts.length;
 	const progressGoal = Math.min((workoutCount / weekly_goal) * 100, 100);
